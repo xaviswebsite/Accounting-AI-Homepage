@@ -6,6 +6,8 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from './aiChatMessage';
+export * from './aiChatReply';
 export * from './capitalCategory';
 export * from './capitalItem';
 export * from './capitalItemInput';

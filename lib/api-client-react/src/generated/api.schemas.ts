@@ -230,3 +230,14 @@ export interface HaircutScheduleEntry {
   ruleReference: string;
 }
 
+export interface AiChatMessage {
+  /** @minLength 1 */
+  message: string;
+}
+
+export interface AiChatReply {
+  reply: string;
+  /** What data the assistant used to answer */
+  context?: string;
+}
+

@@ -414,3 +414,19 @@ export const GetHaircutScheduleResponseItem = zod.object({
 export const GetHaircutScheduleResponse = zod.array(GetHaircutScheduleResponseItem)
 
 
+/**
+ * @summary Ask the accounting AI assistant a question about your data
+ */
+
+
+
+export const AiChatBody = zod.object({
+  "message": zod.string().min(1)
+})
+
+export const AiChatResponse = zod.object({
+  "reply": zod.string(),
+  "context": zod.string().optional().describe('What data the assistant used to answer')
+})
+
+

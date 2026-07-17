@@ -392,6 +392,25 @@ paths:
                 items:
                   $ref: "#/components/schemas/HaircutScheduleEntry"
 
+  /ai-chat:
+    post:
+      operationId: aiChat
+      tags: [analytics]
+      summary: Ask the accounting AI assistant a question about your data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AiChatMessage"
+      responses:
+        "200":
+          description: AI assistant response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiChatReply"
+
 components:
   schemas:
     HealthStatus:
@@ -770,3 +789,21 @@ components:
         ruleReference:
           type: string
       required: [securityType, label, haircutRate, description, ruleReference]
+
+    AiChatMessage:
+      type: object
+      properties:
+        message:
+          type: string
+          minLength: 1
+      required: [message]
+
+    AiChatReply:
+      type: object
+      properties:
+        reply:
+          type: string
+        context:
+          type: string
+          description: What data the assistant used to answer
+      required: [reply]

@@ -127,103 +127,108 @@ export default function Positions() {
   const totalHaircut = positions.reduce((sum, p) => sum + p.haircutAmount, 0);
 
   if (isLoading) {
-    return <div className="flex h-full items-center justify-center text-muted-foreground">Loading positions...</div>;
+    return <div className="flex h-full min-h-[400px] items-center justify-center text-muted-foreground">Loading positions...</div>;
   }
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-foreground">Security Positions</h1>
-          <p className="text-muted-foreground">Manage proprietary inventory for haircut computation</p>
+          <p className="text-muted-foreground mt-1">Manage proprietary inventory for haircut computation</p>
         </div>
-        <Button onClick={openCreateDialog}>
+        <Button onClick={openCreateDialog} className="shrink-0">
           <Plus className="mr-2 h-4 w-4" /> Add Position
         </Button>
-      </div>
+      </header>
 
-      <Card>
-        <CardHeader className="py-4 border-b">
-          <div className="flex justify-between items-center">
-            <CardTitle className="text-lg">Inventory Ledger</CardTitle>
-            <div className="flex gap-6 text-sm">
-              <div className="flex flex-col items-end">
-                <span className="text-muted-foreground">Total MV</span>
-                <span className="font-mono font-bold">{formatCurrency(totalMarketValue)}</span>
+      <Card className="shadow-sm">
+        <CardHeader className="py-5 border-b bg-muted/20">
+          <div className="flex flex-col md:flex-row justify-between md:items-center gap-4">
+            <CardTitle className="text-xl">Inventory Ledger</CardTitle>
+            <div className="flex gap-8 text-sm">
+              <div className="flex flex-col">
+                <span className="text-muted-foreground text-xs uppercase tracking-wider mb-1">Total MV</span>
+                <span className="font-mono font-semibold text-lg">{formatCurrency(totalMarketValue)}</span>
               </div>
-              <div className="flex flex-col items-end">
-                <span className="text-muted-foreground">Total Haircuts</span>
-                <span className="font-mono font-bold text-destructive">{formatCurrency(totalHaircut)}</span>
+              <div className="flex flex-col">
+                <span className="text-muted-foreground text-xs uppercase tracking-wider mb-1">Total Haircuts</span>
+                <span className="font-mono font-semibold text-lg text-destructive">{formatCurrency(totalHaircut)}</span>
               </div>
             </div>
           </div>
         </CardHeader>
         <CardContent className="p-0">
-          <Table>
-            <TableHeader>
-              <TableRow className="bg-muted/30 hover:bg-muted/30">
-                <TableHead>Symbol</TableHead>
-                <TableHead>Type</TableHead>
-                <TableHead className="text-right">Qty</TableHead>
-                <TableHead className="text-right">Price</TableHead>
-                <TableHead className="text-right">Market Value</TableHead>
-                <TableHead className="text-right">Haircut %</TableHead>
-                <TableHead className="text-right">Haircut Amt</TableHead>
-                <TableHead className="w-[50px]"></TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {positions.length === 0 ? (
-                <TableRow>
-                  <TableCell colSpan={8} className="h-32 text-center text-muted-foreground">
-                    No positions found. Add a position to begin.
-                  </TableCell>
+          <div className="overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TableRow className="bg-muted/10 hover:bg-muted/10">
+                  <TableHead className="w-[120px]">Symbol</TableHead>
+                  <TableHead className="min-w-[150px]">Description</TableHead>
+                  <TableHead className="w-[160px]">Type</TableHead>
+                  <TableHead className="text-right">Qty</TableHead>
+                  <TableHead className="text-right">Price</TableHead>
+                  <TableHead className="text-right">Market Value</TableHead>
+                  <TableHead className="text-right">Haircut %</TableHead>
+                  <TableHead className="text-right">Haircut Amt</TableHead>
+                  <TableHead className="w-[50px]"></TableHead>
                 </TableRow>
-              ) : (
-                positions.map((p) => (
-                  <TableRow key={p.id}>
-                    <TableCell>
-                      <div className="font-semibold">{p.symbol}</div>
-                      <div className="text-xs text-muted-foreground truncate max-w-[200px]">{p.description}</div>
-                    </TableCell>
-                    <TableCell>
-                      <span className="inline-flex items-center rounded-md bg-secondary px-2 py-1 text-xs font-medium text-secondary-foreground ring-1 ring-inset ring-secondary-border">
-                        {p.securityType.replace(/_/g, ' ')}
-                      </span>
-                    </TableCell>
-                    <TableCell className="text-right font-mono text-num">{p.quantity.toLocaleString()}</TableCell>
-                    <TableCell className="text-right font-mono text-num">{formatCurrency(p.price)}</TableCell>
-                    <TableCell className="text-right font-mono text-num">{formatCurrency(p.marketValue)}</TableCell>
-                    <TableCell className="text-right font-mono text-num">{formatPercent(p.haircutRate)}</TableCell>
-                    <TableCell className="text-right font-mono text-num text-destructive">{formatCurrency(p.haircutAmount)}</TableCell>
-                    <TableCell>
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" className="h-8 w-8 p-0">
-                            <span className="sr-only">Open menu</span>
-                            <MoreHorizontal className="h-4 w-4" />
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuItem onClick={() => openEditDialog(p)}>
-                            <Pencil className="mr-2 h-4 w-4" /> Edit
-                          </DropdownMenuItem>
-                          <DropdownMenuItem className="text-destructive focus:text-destructive" onClick={() => setDeleteId(p.id)}>
-                            <Trash2 className="mr-2 h-4 w-4" /> Delete
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
+              </TableHeader>
+              <TableBody>
+                {positions.length === 0 ? (
+                  <TableRow>
+                    <TableCell colSpan={9} className="h-40 text-center text-muted-foreground">
+                      No positions found. Add a position to begin.
                     </TableCell>
                   </TableRow>
-                ))
-              )}
-            </TableBody>
-          </Table>
+                ) : (
+                  positions.map((p) => (
+                    <TableRow key={p.id}>
+                      <TableCell className="font-semibold">{p.symbol}</TableCell>
+                      <TableCell>
+                        <div className="text-sm text-muted-foreground truncate max-w-[200px]" title={p.description || ""}>
+                          {p.description || "—"}
+                        </div>
+                      </TableCell>
+                      <TableCell>
+                        <span className="inline-flex items-center rounded-md bg-secondary/60 px-2 py-1 text-xs font-medium text-secondary-foreground ring-1 ring-inset ring-secondary-border">
+                          {p.securityType.replace(/_/g, ' ')}
+                        </span>
+                      </TableCell>
+                      <TableCell className="text-right font-mono text-num">{p.quantity.toLocaleString()}</TableCell>
+                      <TableCell className="text-right font-mono text-num">{formatCurrency(p.price)}</TableCell>
+                      <TableCell className="text-right font-mono text-num">{formatCurrency(p.marketValue)}</TableCell>
+                      <TableCell className="text-right font-mono text-num">{formatPercent(p.haircutRate)}</TableCell>
+                      <TableCell className="text-right font-mono text-num text-destructive font-medium">{formatCurrency(p.haircutAmount)}</TableCell>
+                      <TableCell>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" className="h-8 w-8 p-0">
+                              <span className="sr-only">Open menu</span>
+                              <MoreHorizontal className="h-4 w-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end">
+                            <DropdownMenuItem onClick={() => openEditDialog(p)}>
+                              <Pencil className="mr-2 h-4 w-4" /> Edit
+                            </DropdownMenuItem>
+                            <DropdownMenuItem className="text-destructive focus:text-destructive" onClick={() => setDeleteId(p.id)}>
+                              <Trash2 className="mr-2 h-4 w-4" /> Delete
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </TableCell>
+                    </TableRow>
+                  ))
+                )}
+              </TableBody>
+            </Table>
+          </div>
         </CardContent>
       </Card>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent>
+        <DialogContent className="sm:max-w-[500px]">
           <DialogHeader>
             <DialogTitle>{editingPosition ? "Edit Position" : "Add Position"}</DialogTitle>
             <DialogDescription>

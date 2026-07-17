@@ -6,7 +6,9 @@ import {
   FileSpreadsheet, 
   PiggyBank,
   History,
-  Scale
+  Scale,
+  Home,
+  Sparkles
 } from "lucide-react";
 import {
   Sidebar,
@@ -22,7 +24,8 @@ import {
 } from "@/components/ui/sidebar";
 
 const navItems = [
-  { title: "Dashboard", url: "/", icon: LayoutDashboard },
+  { title: "Home", url: "/", icon: Home },
+  { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
   { title: "Positions", url: "/positions", icon: Briefcase },
   { title: "Net Capital", url: "/net-capital", icon: FileSpreadsheet },
   { title: "Customer Reserve", url: "/customer-reserve", icon: PiggyBank },
@@ -64,6 +67,26 @@ export function AppSidebar() {
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
+        
+        <SidebarGroup className="mt-auto pb-4">
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton 
+                  asChild 
+                  isActive={location === "/ai"} 
+                  tooltip="AI Assistant"
+                  className={location === "/ai" ? "bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary" : "hover:bg-primary/5 hover:text-primary"}
+                >
+                  <Link href="/ai" className="flex items-center gap-3 font-medium">
+                    <Sparkles className={`size-4 ${location === "/ai" ? "text-primary" : "text-muted-foreground group-hover:text-primary"}`} />
+                    <span>AI Assistant</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
       </SidebarContent>
     </Sidebar>
   );
@@ -74,7 +97,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
     <SidebarProvider>
       <AppSidebar />
       <div className="flex flex-1 flex-col min-h-screen bg-background">
-        <main className="flex-1 w-full p-6 sm:p-8 max-w-[1600px] mx-auto overflow-x-hidden">
+        <main className="flex-1 w-full p-6 sm:p-8 max-w-6xl mx-auto overflow-x-hidden">
           {children}
         </main>
       </div>

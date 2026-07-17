@@ -20,6 +20,8 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  AiChatMessage,
+  AiChatReply,
   CapitalItem,
   CapitalItemInput,
   CapitalItemUpdate,
@@ -1542,4 +1544,75 @@ export function useGetHaircutSchedule<TData = Awaited<ReturnType<typeof getHairc
 
 
 
+
+export const getAiChatUrl = () => {
+
+
+
+
+  return `/api/ai-chat`
+}
+
+/**
+ * @summary Ask the accounting AI assistant a question about your data
+ */
+export const aiChat = async (aiChatMessage: AiChatMessage, options?: RequestInit): Promise<AiChatReply> => {
+
+  return customFetch<AiChatReply>(getAiChatUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(aiChatMessage)
+  }
+);}
+
+
+
+
+
+export const getAiChatMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof aiChat>>, TError,{data: BodyType<AiChatMessage>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof aiChat>>, TError,{data: BodyType<AiChatMessage>}, TContext> => {
+
+const mutationKey = ['aiChat'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof aiChat>>, {data: BodyType<AiChatMessage>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  aiChat(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AiChatMutationResult = NonNullable<Awaited<ReturnType<typeof aiChat>>>
+    export type AiChatMutationBody = BodyType<AiChatMessage>
+    export type AiChatMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Ask the accounting AI assistant a question about your data
+ */
+export const useAiChat = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof aiChat>>, TError,{data: BodyType<AiChatMessage>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof aiChat>>,
+        TError,
+        {data: BodyType<AiChatMessage>},
+        TContext
+      > => {
+      return useMutation(getAiChatMutationOptions(options));
+    }
 

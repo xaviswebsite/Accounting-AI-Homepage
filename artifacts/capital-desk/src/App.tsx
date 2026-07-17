@@ -5,12 +5,14 @@ import NotFound from '@/pages/not-found';
 import { Route, Switch, Router as WouterRouter } from 'wouter';
 import { AppLayout } from '@/components/layout';
 
+import Home from '@/pages/home';
 import Dashboard from '@/pages/dashboard';
 import Positions from '@/pages/positions';
 import NetCapital from '@/pages/net-capital';
 import CustomerReserve from '@/pages/customer-reserve';
 import Reports from '@/pages/reports';
 import Haircuts from '@/pages/haircuts';
+import AiAssistant from '@/pages/ai-assistant';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -25,12 +27,14 @@ function Router() {
   return (
     <AppLayout>
       <Switch>
-        <Route path="/" component={Dashboard} />
+        <Route path="/" component={Home} />
+        <Route path="/dashboard" component={Dashboard} />
         <Route path="/positions" component={Positions} />
         <Route path="/net-capital" component={NetCapital} />
         <Route path="/customer-reserve" component={CustomerReserve} />
         <Route path="/reports" component={Reports} />
         <Route path="/haircuts" component={Haircuts} />
+        <Route path="/ai" component={AiAssistant} />
         <Route component={NotFound} />
       </Switch>
     </AppLayout>

@@ -77,7 +77,7 @@ export default function NetCapital() {
   const isLoading = ncLoading || itemsLoading || resLoading;
 
   if (isLoading || !netCapitalData || !reserveData) {
-    return <div className="flex h-full items-center justify-center text-muted-foreground">Computing net capital...</div>;
+    return <div className="flex h-full min-h-[400px] items-center justify-center text-muted-foreground">Computing net capital...</div>;
   }
 
   const openCreateDialog = (category?: CapitalCategory) => {
@@ -172,14 +172,14 @@ export default function NetCapital() {
     const categoryItems = items.filter(i => i.category === category);
     
     return (
-      <div className="mb-6">
-        <div className="flex justify-between items-center mb-2">
-          <h3 className="text-lg font-semibold">{title}</h3>
+      <div className="mb-8">
+        <div className="flex justify-between items-center mb-3">
+          <h3 className="text-lg font-semibold text-foreground">{title}</h3>
           <Button variant="outline" size="sm" onClick={() => openCreateDialog(category)}>
             <Plus className="mr-2 h-3 w-3" /> Add Item
           </Button>
         </div>
-        <div className="rounded-md border">
+        <div className="rounded-md border bg-card overflow-hidden">
           <Table>
             <TableBody>
               {categoryItems.length === 0 ? (
@@ -189,7 +189,9 @@ export default function NetCapital() {
               ) : (
                 categoryItems.map(item => (
                   <TableRow key={item.id}>
-                    <TableCell className="font-medium">{item.description}</TableCell>
+                    <TableCell className="font-medium">
+                      <div className="truncate max-w-[300px]" title={item.description}>{item.description}</div>
+                    </TableCell>
                     <TableCell className="text-right font-mono w-[200px]">{formatCurrency(item.amount)}</TableCell>
                     <TableCell className="w-[50px]">
                       <DropdownMenu>
@@ -212,9 +214,11 @@ export default function NetCapital() {
                   </TableRow>
                 ))
               )}
-              <TableRow className="bg-muted/50 hover:bg-muted/50 font-bold">
+              <TableRow className="bg-muted/30 hover:bg-muted/30 font-semibold">
                 <TableCell>Total {title}</TableCell>
-                <TableCell className="text-right font-mono">{subtract ? `(${formatCurrency(total)})` : formatCurrency(total)}</TableCell>
+                <TableCell className={`text-right font-mono ${subtract && total > 0 ? "text-destructive" : ""}`}>
+                  {subtract && total > 0 ? `(${formatCurrency(total)})` : formatCurrency(total)}
+                </TableCell>
                 <TableCell></TableCell>
               </TableRow>
             </TableBody>
@@ -225,97 +229,99 @@ export default function NetCapital() {
   };
 
   return (
-    <div className="flex flex-col gap-6 max-w-5xl mx-auto">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="flex flex-col gap-6 w-full">
+      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-foreground">Net Capital Computation</h1>
-          <p className="text-muted-foreground">SEC Rule 15c3-1 working sheet</p>
+          <p className="text-muted-foreground mt-1">SEC Rule 15c3-1 working sheet</p>
         </div>
-        <Button onClick={() => setSaveDialogOpen(true)} className="bg-primary">
+        <Button onClick={() => setSaveDialogOpen(true)} className="bg-primary shrink-0">
           <Save className="mr-2 h-4 w-4" /> Save Snapshot
         </Button>
-      </div>
+      </header>
 
-      <div className="grid gap-4 md:grid-cols-4">
-        <Card className="bg-muted/20">
+      <div className="grid gap-6 md:grid-cols-4">
+        <Card className="bg-muted/10 shadow-sm flex flex-col min-h-[120px]">
           <CardHeader className="py-4">
             <CardTitle className="text-sm font-medium text-muted-foreground">Net Capital</CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold font-mono">{formatCurrency(netCapitalData.netCapital)}</div>
+          <CardContent className="mt-auto">
+            <div className="text-2xl font-bold font-mono truncate">{formatCurrency(netCapitalData.netCapital)}</div>
           </CardContent>
         </Card>
-        <Card className="bg-muted/20">
+        <Card className="bg-muted/10 shadow-sm flex flex-col min-h-[120px]">
           <CardHeader className="py-4">
             <CardTitle className="text-sm font-medium text-muted-foreground">Minimum Requirement</CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold font-mono">{formatCurrency(netCapitalData.minimumNetCapital)}</div>
+          <CardContent className="mt-auto">
+            <div className="text-2xl font-bold font-mono truncate">{formatCurrency(netCapitalData.minimumNetCapital)}</div>
           </CardContent>
         </Card>
-        <Card className={`${netCapitalData.excessNetCapital < 0 ? 'border-destructive bg-destructive/10' : 'border-status-compliant bg-status-compliant/10'}`}>
+        <Card className={`shadow-sm flex flex-col min-h-[120px] ${netCapitalData.excessNetCapital < 0 ? 'border-destructive bg-destructive/5' : 'border-status-compliant bg-status-compliant/5'}`}>
           <CardHeader className="py-4">
             <CardTitle className={`text-sm font-medium ${netCapitalData.excessNetCapital < 0 ? 'text-destructive' : 'text-status-compliant'}`}>
               Excess Net Capital
             </CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className={`text-2xl font-bold font-mono ${netCapitalData.excessNetCapital < 0 ? 'text-destructive' : 'text-status-compliant'}`}>
+          <CardContent className="mt-auto">
+            <div className={`text-2xl font-bold font-mono truncate ${netCapitalData.excessNetCapital < 0 ? 'text-destructive' : 'text-status-compliant'}`}>
               {formatCurrency(netCapitalData.excessNetCapital)}
             </div>
           </CardContent>
         </Card>
-        <Card className={`${netCapitalData.aggregateIndebtednessRatio >= 15 ? 'border-destructive bg-destructive/10' : 'bg-muted/20'}`}>
+        <Card className={`shadow-sm flex flex-col min-h-[120px] ${netCapitalData.aggregateIndebtednessRatio >= 15 ? 'border-destructive bg-destructive/5' : 'bg-muted/10'}`}>
           <CardHeader className="py-4">
             <CardTitle className="text-sm font-medium text-muted-foreground">AI Ratio</CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className={`text-2xl font-bold font-mono ${netCapitalData.aggregateIndebtednessRatio >= 15 ? 'text-destructive' : ''}`}>
+          <CardContent className="mt-auto">
+            <div className={`text-2xl font-bold font-mono truncate ${netCapitalData.aggregateIndebtednessRatio >= 15 ? 'text-destructive' : ''}`}>
               {formatNumber(netCapitalData.aggregateIndebtednessRatio)}x
             </div>
           </CardContent>
         </Card>
       </div>
 
-      <Card>
-        <CardHeader className="border-b bg-muted/10">
+      <Card className="shadow-sm">
+        <CardHeader className="border-b bg-muted/20 py-5">
           <div className="flex items-center gap-2">
             <Calculator className="h-5 w-5 text-muted-foreground" />
-            <CardTitle>Computation Worksheet</CardTitle>
+            <CardTitle className="text-xl">Computation Worksheet</CardTitle>
           </div>
         </CardHeader>
-        <CardContent className="pt-6">
+        <CardContent className="pt-8">
           {renderItemTable(CapitalCategory.ALLOWABLE_ASSET, "Allowable Assets", netCapitalData.totalAllowableAssets)}
           {renderItemTable(CapitalCategory.LIABILITY, "Liabilities", netCapitalData.totalLiabilities, true)}
           {renderItemTable(CapitalCategory.DEDUCTION, "Non-Allowable Deductions", netCapitalData.totalDeductions, true)}
           {renderItemTable(CapitalCategory.SUBORDINATED_LOAN, "Subordinated Loans (Qualifying)", netCapitalData.totalSubordinatedLoans)}
           
           <div className="mb-6">
-            <h3 className="text-lg font-semibold mb-2">Haircuts on Securities</h3>
-            <div className="rounded-md border">
+            <h3 className="text-lg font-semibold mb-3">Haircuts on Securities</h3>
+            <div className="rounded-md border bg-card">
               <Table>
                 <TableBody>
-                  <TableRow className="bg-muted/50 hover:bg-muted/50 font-bold">
+                  <TableRow className="bg-muted/30 hover:bg-muted/30 font-semibold">
                     <TableCell>Total Haircuts (Computed from Positions)</TableCell>
-                    <TableCell className="text-right font-mono w-[200px]">({formatCurrency(netCapitalData.totalHaircuts)})</TableCell>
+                    <TableCell className="text-right font-mono w-[200px] text-destructive">
+                      {netCapitalData.totalHaircuts > 0 ? `(${formatCurrency(netCapitalData.totalHaircuts)})` : formatCurrency(0)}
+                    </TableCell>
                     <TableCell className="w-[50px]"></TableCell>
                   </TableRow>
                 </TableBody>
               </Table>
             </div>
-            <p className="text-xs text-muted-foreground mt-2">To manage haircuts, update inventory in the Positions tab.</p>
+            <p className="text-sm text-muted-foreground mt-3">To manage haircuts, update inventory in the Positions tab.</p>
           </div>
         </CardContent>
-        <CardFooter className="bg-muted/30 border-t py-6 flex justify-between items-center">
-          <div className="text-lg font-bold">Computed Net Capital</div>
-          <div className="text-2xl font-bold font-mono underline decoration-double underline-offset-4">
+        <CardFooter className="bg-muted/20 border-t py-6 flex flex-col sm:flex-row gap-4 justify-between sm:items-center">
+          <div className="text-xl font-bold">Computed Net Capital</div>
+          <div className="text-3xl font-bold font-mono underline decoration-double underline-offset-4 tracking-tight">
             {formatCurrency(netCapitalData.netCapital)}
           </div>
         </CardFooter>
       </Card>
 
       <Dialog open={itemDialogOpen} onOpenChange={setItemDialogOpen}>
-        <DialogContent>
+        <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
             <DialogTitle>{editingItem ? "Edit Capital Item" : "Add Capital Item"}</DialogTitle>
             <DialogDescription>
@@ -403,7 +409,7 @@ export default function NetCapital() {
       </Dialog>
 
       <Dialog open={saveDialogOpen} onOpenChange={setSaveDialogOpen}>
-        <DialogContent>
+        <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
             <DialogTitle>Save Computation Snapshot</DialogTitle>
             <DialogDescription>
@@ -438,20 +444,20 @@ export default function NetCapital() {
                   </FormItem>
                 )}
               />
-              <div className="bg-muted p-4 rounded-md text-sm space-y-2 font-mono">
+              <div className="bg-muted p-4 rounded-md text-sm space-y-2 font-mono border">
                 <div className="flex justify-between">
-                  <span>Net Capital:</span>
-                  <span>{formatCurrency(netCapitalData.netCapital)}</span>
+                  <span className="text-muted-foreground">Net Capital:</span>
+                  <span className="font-semibold">{formatCurrency(netCapitalData.netCapital)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Excess:</span>
-                  <span className={netCapitalData.excessNetCapital < 0 ? "text-destructive" : ""}>
+                  <span className="text-muted-foreground">Excess NC:</span>
+                  <span className={`font-semibold ${netCapitalData.excessNetCapital < 0 ? "text-destructive" : "text-status-compliant"}`}>
                     {formatCurrency(netCapitalData.excessNetCapital)}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Reserve Surplus:</span>
-                  <span>{formatCurrency(reserveData.surplusDeficiency)}</span>
+                  <span className="text-muted-foreground">Reserve Surplus:</span>
+                  <span className="font-semibold">{formatCurrency(reserveData.surplusDeficiency)}</span>
                 </div>
               </div>
               <DialogFooter className="pt-4">

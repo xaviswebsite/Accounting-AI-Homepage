@@ -58,7 +58,7 @@ export default function CustomerReserve() {
   const isLoading = resLoading || itemsLoading;
 
   if (isLoading || !reserveData) {
-    return <div className="flex h-full items-center justify-center text-muted-foreground">Computing reserve...</div>;
+    return <div className="flex h-full min-h-[400px] items-center justify-center text-muted-foreground">Computing reserve...</div>;
   }
 
   const openCreateDialog = (category?: ReserveCategory) => {
@@ -129,24 +129,26 @@ export default function CustomerReserve() {
     
     return (
       <div className="flex-1 min-w-[300px]">
-        <div className="flex justify-between items-center mb-2">
-          <h3 className="text-lg font-semibold">{title}</h3>
+        <div className="flex justify-between items-center mb-3">
+          <h3 className="text-lg font-semibold text-foreground">{title}</h3>
           <Button variant="outline" size="sm" onClick={() => openCreateDialog(category)}>
             <Plus className="mr-2 h-3 w-3" /> Add
           </Button>
         </div>
-        <div className="rounded-md border h-[400px] flex flex-col">
+        <div className="rounded-md border bg-card flex flex-col min-h-[400px] overflow-hidden">
           <div className="flex-1 overflow-auto">
             <Table>
               <TableBody>
                 {categoryItems.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={3} className="text-center text-muted-foreground h-16">No items added</TableCell>
+                    <TableCell colSpan={3} className="text-center text-muted-foreground h-24">No items added</TableCell>
                   </TableRow>
                 ) : (
                   categoryItems.map(item => (
                     <TableRow key={item.id}>
-                      <TableCell className="font-medium">{item.description}</TableCell>
+                      <TableCell className="font-medium">
+                        <div className="truncate max-w-[200px]" title={item.description}>{item.description}</div>
+                      </TableCell>
                       <TableCell className="text-right font-mono">{formatCurrency(item.amount)}</TableCell>
                       <TableCell className="w-[40px] px-1">
                         <DropdownMenu>
@@ -172,9 +174,9 @@ export default function CustomerReserve() {
               </TableBody>
             </Table>
           </div>
-          <div className="border-t bg-muted/50 p-4 font-bold flex justify-between">
+          <div className="border-t bg-muted/30 p-4 font-semibold flex justify-between items-center mt-auto">
             <span>Total {title}</span>
-            <span className="font-mono">{formatCurrency(total)}</span>
+            <span className="font-mono text-lg">{formatCurrency(total)}</span>
           </div>
         </div>
       </div>
@@ -183,74 +185,74 @@ export default function CustomerReserve() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-foreground">Customer Reserve</h1>
-          <p className="text-muted-foreground">SEC Rule 15c3-3 Special Reserve Bank Account Computation</p>
+          <p className="text-muted-foreground mt-1">SEC Rule 15c3-3 Special Reserve Bank Account Computation</p>
         </div>
-      </div>
+      </header>
 
-      <div className="grid gap-4 md:grid-cols-4">
-        <Card className="bg-muted/20">
+      <div className="grid gap-6 md:grid-cols-4">
+        <Card className="bg-muted/10 shadow-sm flex flex-col min-h-[120px]">
           <CardHeader className="py-4">
             <CardTitle className="text-sm font-medium text-muted-foreground">Total Credits</CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold font-mono">{formatCurrency(reserveData.totalCredits)}</div>
+          <CardContent className="mt-auto">
+            <div className="text-2xl font-bold font-mono truncate">{formatCurrency(reserveData.totalCredits)}</div>
           </CardContent>
         </Card>
-        <Card className="bg-muted/20">
+        <Card className="bg-muted/10 shadow-sm flex flex-col min-h-[120px]">
           <CardHeader className="py-4">
             <CardTitle className="text-sm font-medium text-muted-foreground">Total Debits</CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold font-mono">{formatCurrency(reserveData.totalDebits)}</div>
+          <CardContent className="mt-auto">
+            <div className="text-2xl font-bold font-mono truncate">{formatCurrency(reserveData.totalDebits)}</div>
           </CardContent>
         </Card>
-        <Card className="bg-primary text-primary-foreground border-primary">
+        <Card className="bg-primary text-primary-foreground border-primary shadow-sm flex flex-col min-h-[120px]">
           <CardHeader className="py-4">
             <CardTitle className="text-sm font-medium text-primary-foreground/80">Reserve Required</CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold font-mono">{formatCurrency(reserveData.reserveRequired)}</div>
-            <p className="text-xs text-primary-foreground/60 mt-1">Credits - Debits</p>
+          <CardContent className="mt-auto">
+            <div className="text-2xl font-bold font-mono truncate">{formatCurrency(reserveData.reserveRequired)}</div>
+            <p className="text-xs text-primary-foreground/60 mt-2">Credits - Debits</p>
           </CardContent>
         </Card>
-        <Card className={`${reserveData.surplusDeficiency < 0 ? 'border-destructive bg-destructive/10' : 'border-status-compliant bg-status-compliant/10'}`}>
+        <Card className={`shadow-sm flex flex-col min-h-[120px] ${reserveData.surplusDeficiency < 0 ? 'border-destructive bg-destructive/5' : 'border-status-compliant bg-status-compliant/5'}`}>
           <CardHeader className="py-4">
             <CardTitle className={`text-sm font-medium ${reserveData.surplusDeficiency < 0 ? 'text-destructive' : 'text-status-compliant'}`}>
               Surplus / (Deficiency)
             </CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className={`text-2xl font-bold font-mono ${reserveData.surplusDeficiency < 0 ? 'text-destructive' : 'text-status-compliant'}`}>
+          <CardContent className="mt-auto">
+            <div className={`text-2xl font-bold font-mono truncate ${reserveData.surplusDeficiency < 0 ? 'text-destructive' : 'text-status-compliant'}`}>
               {formatCurrency(reserveData.surplusDeficiency)}
             </div>
-            <p className="text-xs text-muted-foreground mt-1">Reserve On Deposit: {formatCurrency(reserveData.reserveOnDeposit)}</p>
+            <p className="text-xs text-muted-foreground mt-2 truncate">Reserve On Deposit: {formatCurrency(reserveData.reserveOnDeposit)}</p>
           </CardContent>
         </Card>
       </div>
 
-      <Card>
-        <CardHeader className="border-b bg-muted/10">
+      <Card className="shadow-sm">
+        <CardHeader className="border-b bg-muted/20 py-5">
           <div className="flex items-center gap-2">
             <PiggyBank className="h-5 w-5 text-muted-foreground" />
-            <CardTitle>Reserve Formula</CardTitle>
+            <CardTitle className="text-xl">Reserve Formula</CardTitle>
           </div>
         </CardHeader>
-        <CardContent className="pt-6">
-          <div className="flex flex-col lg:flex-row gap-6">
+        <CardContent className="pt-8">
+          <div className="flex flex-col lg:flex-row gap-8">
             {renderItemTable(ReserveCategory.CREDIT, "Credit Items", reserveData.totalCredits)}
             {renderItemTable(ReserveCategory.DEBIT, "Debit Items", reserveData.totalDebits)}
           </div>
         </CardContent>
-        <CardFooter className="bg-muted/30 border-t py-6 flex flex-col sm:flex-row gap-4 justify-between items-center">
-          <div className="flex items-center gap-4">
-            <div className="text-sm text-muted-foreground text-right">
+        <CardFooter className="bg-muted/20 border-t py-8 flex flex-col sm:flex-row gap-4 justify-between items-center">
+          <div className="flex items-center gap-6 w-full justify-between sm:justify-end">
+            <div className="text-sm text-muted-foreground text-right hidden sm:block">
               <div>Excess of total credits over total debits</div>
               <div>required to be on deposit</div>
             </div>
-            <div className="text-3xl font-bold font-mono underline decoration-double underline-offset-4">
+            <div className="text-3xl font-bold font-mono underline decoration-double underline-offset-4 tracking-tight">
               {formatCurrency(reserveData.reserveRequired)}
             </div>
           </div>
@@ -258,7 +260,7 @@ export default function CustomerReserve() {
       </Card>
 
       <Dialog open={itemDialogOpen} onOpenChange={setItemDialogOpen}>
-        <DialogContent>
+        <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
             <DialogTitle>{editingItem ? "Edit Reserve Item" : "Add Reserve Item"}</DialogTitle>
             <DialogDescription>
