@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accounting AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="bg-grid"></div>
+
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="28" height="28" rx="8" fill="#4F6EF7"/>
+                    <path d="M8 20L12 8H16L20 20" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M9.5 16H18.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>Accounting AI</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#">Features</a></li>
+                <li><a href="#">Pricing</a></li>
+                <li><a href="#">About</a></li>
+            </ul>
+            <a href="#" class="btn btn-primary">Get Started</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-badge" id="badge">
+                <span class="badge-dot"></span>
+                AI-Powered Accounting
+            </div>
+            <h1 class="hero-title" id="heroTitle">
+                Smarter Accounting,<br>
+                <span class="gradient-text">Powered by AI</span>
+            </h1>
+            <p class="hero-subtitle" id="heroSubtitle">
+                Automate bookkeeping, generate financial reports, and get intelligent insights —
+                all in one platform built for modern businesses.
+            </p>
+            <div class="hero-actions" id="heroActions">
+                <a href="#" class="btn btn-primary btn-lg">Start Free Trial</a>
+                <a href="#" class="btn btn-ghost btn-lg">Watch Demo →</a>
+            </div>
+
+            <div class="stats-row" id="statsRow">
+                <div class="stat">
+                    <span class="stat-value" data-target="12000">0</span>
+                    <span class="stat-label">Businesses</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-value" data-target="98">0</span><span class="stat-suffix">%</span>
+                    <span class="stat-label">Accuracy</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-value" data-target="40">0</span><span class="stat-suffix">hrs</span>
+                    <span class="stat-label">Saved / Month</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="features" id="features">
+            <div class="section-header">
+                <h2>Everything your finance team needs</h2>
+                <p>From invoices to tax filings, Accounting AI handles it all with precision.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                        </svg>
+                    </div>
+                    <h3>Automated Bookkeeping</h3>
+                    <p>AI categorizes every transaction in real time, eliminating manual data entry.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="14"/>
+                        </svg>
+                    </div>
+                    <h3>Smart Reports</h3>
+                    <p>Generate P&amp;L statements, balance sheets, and cash flow reports instantly.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                    </div>
+                    <h3>Tax Optimization</h3>
+                    <p>Identify deductions and prepare tax-ready documents automatically.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <h3>Bank-Grade Security</h3>
+                    <p>256-bit encryption and SOC 2 Type II certified infrastructure.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                        </svg>
+                    </div>
+                    <h3>Real-Time Insights</h3>
+                    <p>Live dashboards that surface anomalies and opportunities the moment they arise.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/>
+                            <line x1="12" y1="17" x2="12" y2="21"/>
+                        </svg>
+                    </div>
+                    <h3>Multi-Platform Sync</h3>
+                    <p>Connects with QuickBooks, Xero, Stripe, PayPal, and 200+ integrations.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="cta-card">
+                <h2>Ready to modernize your accounting?</h2>
+                <p>Join over 12,000 businesses already using Accounting AI.</p>
+                <a href="#" class="btn btn-white btn-lg">Start Free — No Credit Card Required</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="logo">
+                <svg width="22" height="22" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="28" height="28" rx="8" fill="#4F6EF7"/>
+                    <path d="M8 20L12 8H16L20 20" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M9.5 16H18.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>Accounting AI</span>
+            </div>
+            <p class="footer-copy">&copy; 2026 Accounting AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
