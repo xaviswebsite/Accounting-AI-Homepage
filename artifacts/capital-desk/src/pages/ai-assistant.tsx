@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { Send, Bot, User, Sparkles, Loader2 } from "lucide-react";
-import { ScrollArea } from "@/components/ui/scroll-area";
 
 function formatMarkdown(text: string) {
   // Convert **text** to <strong>text</strong>
@@ -44,11 +43,11 @@ export default function AiAssistant() {
             { role: "assistant", content: data.reply }
           ]);
         },
-        onError: () => {
-          setMessages((prev) => [
-            ...prev,
-            { role: "assistant", content: "I encountered an error processing your request. Please try again." }
-          ]);
+        onError: (err: any) => {
+          const serverReply = err?.reply ?? err?.response?.data?.reply;
+          const msg = serverReply
+            ?? "I encountered an error contacting the AI. Please check your API key quota and try again.";
+          setMessages((prev) => [...prev, { role: "assistant", content: msg }]);
         }
       }
     );
