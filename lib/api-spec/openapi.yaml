@@ -1,22 +1,31 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Capital Desk - Broker-Dealer Regulatory Accounting API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: positions
+    description: Security positions
+  - name: capital-items
+    description: Net capital computation items
+  - name: reserve-items
+    description: Customer reserve computation items
+  - name: computations
+    description: Saved computation snapshots
+  - name: analytics
+    description: Live computations and dashboard
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +33,365 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  # ── Positions ──────────────────────────────────────────────────────────────
+  /positions:
+    get:
+      operationId: listPositions
+      tags: [positions]
+      summary: List all security positions
+      responses:
+        "200":
+          description: List of positions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Position"
+    post:
+      operationId: createPosition
+      tags: [positions]
+      summary: Create a security position
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PositionInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Position"
+
+  /positions/{id}:
+    patch:
+      operationId: updatePosition
+      tags: [positions]
+      summary: Update a security position
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PositionUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Position"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deletePosition
+      tags: [positions]
+      summary: Delete a security position
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  # ── Capital Items ──────────────────────────────────────────────────────────
+  /capital-items:
+    get:
+      operationId: listCapitalItems
+      tags: [capital-items]
+      summary: List net capital computation items
+      responses:
+        "200":
+          description: List of capital items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CapitalItem"
+    post:
+      operationId: createCapitalItem
+      tags: [capital-items]
+      summary: Create a capital item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CapitalItemInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CapitalItem"
+
+  /capital-items/{id}:
+    patch:
+      operationId: updateCapitalItem
+      tags: [capital-items]
+      summary: Update a capital item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CapitalItemUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CapitalItem"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteCapitalItem
+      tags: [capital-items]
+      summary: Delete a capital item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  # ── Reserve Items ──────────────────────────────────────────────────────────
+  /reserve-items:
+    get:
+      operationId: listReserveItems
+      tags: [reserve-items]
+      summary: List customer reserve computation items
+      responses:
+        "200":
+          description: List of reserve items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ReserveItem"
+    post:
+      operationId: createReserveItem
+      tags: [reserve-items]
+      summary: Create a reserve item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReserveItemInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReserveItem"
+
+  /reserve-items/{id}:
+    patch:
+      operationId: updateReserveItem
+      tags: [reserve-items]
+      summary: Update a reserve item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReserveItemUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReserveItem"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteReserveItem
+      tags: [reserve-items]
+      summary: Delete a reserve item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  # ── Saved Computations ─────────────────────────────────────────────────────
+  /computations:
+    get:
+      operationId: listComputations
+      tags: [computations]
+      summary: List saved computation snapshots
+      responses:
+        "200":
+          description: List of saved computations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SavedComputation"
+    post:
+      operationId: saveComputation
+      tags: [computations]
+      summary: Save the current computation as a snapshot
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SavedComputationInput"
+      responses:
+        "201":
+          description: Saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SavedComputation"
+
+  /computations/{id}:
+    delete:
+      operationId: deleteComputation
+      tags: [computations]
+      summary: Delete a saved computation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  # ── Analytics / Wow endpoints ──────────────────────────────────────────────
+  /dashboard:
+    get:
+      operationId: getDashboard
+      tags: [analytics]
+      summary: Get live dashboard summary with all key regulatory metrics
+      responses:
+        "200":
+          description: Dashboard summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+
+  /net-capital/compute:
+    get:
+      operationId: computeNetCapital
+      tags: [analytics]
+      summary: Compute current net capital (15c3-1) without saving
+      responses:
+        "200":
+          description: Net capital computation result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NetCapitalResult"
+
+  /customer-reserve/compute:
+    get:
+      operationId: computeCustomerReserve
+      tags: [analytics]
+      summary: Compute current customer reserve (15c3-3) without saving
+      responses:
+        "200":
+          description: Customer reserve computation result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReserveResult"
+
+  /haircut-schedule:
+    get:
+      operationId: getHaircutSchedule
+      tags: [analytics]
+      summary: Get the full haircut schedule (all security types with rates)
+      responses:
+        "200":
+          description: Haircut schedule
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/HaircutScheduleEntry"
+
 components:
   schemas:
     HealthStatus:
@@ -31,6 +399,374 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required: [error]
+
+    # ── Security Positions ───────────────────────────────────────────────────
+    Position:
+      type: object
+      properties:
+        id:
+          type: integer
+        symbol:
+          type: string
+        description:
+          type: ["string", "null"]
+        securityType:
+          $ref: "#/components/schemas/SecurityType"
+        quantity:
+          type: number
+        price:
+          type: number
+        marketValue:
+          type: number
+        haircutRate:
+          type: number
+          description: Decimal (e.g. 0.15 = 15%)
+        haircutAmount:
+          type: number
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, symbol, securityType, quantity, price, marketValue, haircutRate, haircutAmount, createdAt]
+
+    PositionInput:
+      type: object
+      properties:
+        symbol:
+          type: string
+          minLength: 1
+        description:
+          type: string
+        securityType:
+          $ref: "#/components/schemas/SecurityType"
+        quantity:
+          type: number
+        price:
+          type: number
+      required: [symbol, securityType, quantity, price]
+
+    PositionUpdate:
+      type: object
+      properties:
+        symbol:
+          type: string
+          minLength: 1
+        description:
+          type: string
+        securityType:
+          $ref: "#/components/schemas/SecurityType"
+        quantity:
+          type: number
+        price:
+          type: number
+
+    SecurityType:
+      type: string
+      enum:
+        - US_GOV_0_12M
+        - US_GOV_1_3Y
+        - US_GOV_3_7Y
+        - US_GOV_7_11Y
+        - US_GOV_OVER_11Y
+        - MUNICIPAL
+        - CORPORATE_INVESTMENT_GRADE
+        - CORPORATE_NON_INVESTMENT_GRADE
+        - EQUITY_LISTED
+        - EQUITY_OTC
+        - MUTUAL_FUND
+        - OPTIONS
+        - OTHER
+
+    # ── Capital Items ────────────────────────────────────────────────────────
+    CapitalItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        category:
+          $ref: "#/components/schemas/CapitalCategory"
+        description:
+          type: string
+        amount:
+          type: number
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, category, description, amount, createdAt]
+
+    CapitalItemInput:
+      type: object
+      properties:
+        category:
+          $ref: "#/components/schemas/CapitalCategory"
+        description:
+          type: string
+          minLength: 1
+        amount:
+          type: number
+      required: [category, description, amount]
+
+    CapitalItemUpdate:
+      type: object
+      properties:
+        category:
+          $ref: "#/components/schemas/CapitalCategory"
+        description:
+          type: string
+          minLength: 1
+        amount:
+          type: number
+
+    CapitalCategory:
+      type: string
+      enum:
+        - ALLOWABLE_ASSET
+        - DEDUCTION
+        - LIABILITY
+        - SUBORDINATED_LOAN
+
+    # ── Reserve Items ────────────────────────────────────────────────────────
+    ReserveItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        category:
+          $ref: "#/components/schemas/ReserveCategory"
+        description:
+          type: string
+        amount:
+          type: number
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, category, description, amount, createdAt]
+
+    ReserveItemInput:
+      type: object
+      properties:
+        category:
+          $ref: "#/components/schemas/ReserveCategory"
+        description:
+          type: string
+          minLength: 1
+        amount:
+          type: number
+      required: [category, description, amount]
+
+    ReserveItemUpdate:
+      type: object
+      properties:
+        category:
+          $ref: "#/components/schemas/ReserveCategory"
+        description:
+          type: string
+          minLength: 1
+        amount:
+          type: number
+
+    ReserveCategory:
+      type: string
+      enum:
+        - CREDIT
+        - DEBIT
+
+    # ── Saved Computations ───────────────────────────────────────────────────
+    SavedComputation:
+      type: object
+      properties:
+        id:
+          type: integer
+        label:
+          type: string
+        computationDate:
+          type: string
+          format: date-time
+        netCapital:
+          type: number
+        minimumNetCapital:
+          type: number
+        excessNetCapital:
+          type: number
+        totalHaircuts:
+          type: number
+        aggregateIndebtedness:
+          type: number
+        aggregateIndebtednessRatio:
+          type: number
+        customerReserveRequired:
+          type: number
+        customerReserveOnDeposit:
+          type: number
+        notes:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, label, computationDate, netCapital, minimumNetCapital, excessNetCapital, totalHaircuts, aggregateIndebtedness, aggregateIndebtednessRatio, customerReserveRequired, customerReserveOnDeposit, createdAt]
+
+    SavedComputationInput:
+      type: object
+      properties:
+        label:
+          type: string
+          minLength: 1
+        computationDate:
+          type: string
+          format: date-time
+        netCapital:
+          type: number
+        minimumNetCapital:
+          type: number
+        excessNetCapital:
+          type: number
+        totalHaircuts:
+          type: number
+        aggregateIndebtedness:
+          type: number
+        aggregateIndebtednessRatio:
+          type: number
+        customerReserveRequired:
+          type: number
+        customerReserveOnDeposit:
+          type: number
+        notes:
+          type: string
+      required: [label, computationDate, netCapital, minimumNetCapital, excessNetCapital, totalHaircuts, aggregateIndebtedness, aggregateIndebtednessRatio, customerReserveRequired, customerReserveOnDeposit]
+
+    # ── Analytics ────────────────────────────────────────────────────────────
+    DashboardSummary:
+      type: object
+      properties:
+        netCapital:
+          type: number
+        minimumNetCapital:
+          type: number
+        excessNetCapital:
+          type: number
+        excessNetCapitalPercent:
+          type: number
+          description: excessNetCapital / minimumNetCapital as a percent
+        totalHaircuts:
+          type: number
+        aggregateIndebtedness:
+          type: number
+        aggregateIndebtednessRatio:
+          type: number
+          description: Ratio of aggregate indebtedness to net capital (must be < 15)
+        customerReserveRequired:
+          type: number
+        customerReserveOnDeposit:
+          type: number
+        reserveSurplusDeficiency:
+          type: number
+        positionCount:
+          type: integer
+        totalMarketValue:
+          type: number
+        complianceStatus:
+          type: string
+          enum: [COMPLIANT, WARNING, DEFICIENT]
+        lastUpdated:
+          type: string
+          format: date-time
+      required: [netCapital, minimumNetCapital, excessNetCapital, excessNetCapitalPercent, totalHaircuts, aggregateIndebtedness, aggregateIndebtednessRatio, customerReserveRequired, customerReserveOnDeposit, reserveSurplusDeficiency, positionCount, totalMarketValue, complianceStatus, lastUpdated]
+
+    NetCapitalResult:
+      type: object
+      properties:
+        netCapital:
+          type: number
+        minimumNetCapital:
+          type: number
+        excessNetCapital:
+          type: number
+        totalAllowableAssets:
+          type: number
+        totalDeductions:
+          type: number
+        totalLiabilities:
+          type: number
+        totalSubordinatedLoans:
+          type: number
+        totalHaircuts:
+          type: number
+        aggregateIndebtedness:
+          type: number
+        aggregateIndebtednessRatio:
+          type: number
+        haircutsByType:
+          type: array
+          items:
+            $ref: "#/components/schemas/HaircutBreakdown"
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/CapitalItem"
+        positions:
+          type: array
+          items:
+            $ref: "#/components/schemas/Position"
+      required: [netCapital, minimumNetCapital, excessNetCapital, totalAllowableAssets, totalDeductions, totalLiabilities, totalSubordinatedLoans, totalHaircuts, aggregateIndebtedness, aggregateIndebtednessRatio, haircutsByType, items, positions]
+
+    HaircutBreakdown:
+      type: object
+      properties:
+        securityType:
+          $ref: "#/components/schemas/SecurityType"
+        label:
+          type: string
+        haircutRate:
+          type: number
+        marketValue:
+          type: number
+        haircutAmount:
+          type: number
+        positionCount:
+          type: integer
+      required: [securityType, label, haircutRate, marketValue, haircutAmount, positionCount]
+
+    ReserveResult:
+      type: object
+      properties:
+        totalCredits:
+          type: number
+        totalDebits:
+          type: number
+        reserveRequired:
+          type: number
+        reserveOnDeposit:
+          type: number
+        surplusDeficiency:
+          type: number
+        credits:
+          type: array
+          items:
+            $ref: "#/components/schemas/ReserveItem"
+        debits:
+          type: array
+          items:
+            $ref: "#/components/schemas/ReserveItem"
+      required: [totalCredits, totalDebits, reserveRequired, reserveOnDeposit, surplusDeficiency, credits, debits]
+
+    HaircutScheduleEntry:
+      type: object
+      properties:
+        securityType:
+          $ref: "#/components/schemas/SecurityType"
+        label:
+          type: string
+        haircutRate:
+          type: number
+        description:
+          type: string
+        ruleReference:
+          type: string
+      required: [securityType, label, haircutRate, description, ruleReference]

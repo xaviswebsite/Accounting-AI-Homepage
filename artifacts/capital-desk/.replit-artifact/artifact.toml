@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Capital Desk"
+version = "1.0.0"
+id = "artifacts/capital-desk"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25105
+
+[services.development]
+run = "pnpm --filter @workspace/capital-desk run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/capital-desk", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/capital-desk/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25105"
+BASE_PATH = "/"
